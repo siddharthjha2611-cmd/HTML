@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Players Scores History</title>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+
+    font-family: 'Poppins', sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(circle at 10% 10%, #123e79, transparent 40%),
+        radial-gradient(circle at 90% 90%, #702600, transparent 40%),
+        linear-gradient(135deg, #050b1b, #10172d, #050812);
+}
+
+/* SCOREBOARD */
+
+table {
+    width: 90%;
+    max-width: 850px;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background: rgba(12, 22, 43, 0.95);
+
+    border: 1px solid #345b91;
+    border-radius: 18px;
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 60px #0009,
+        0 0 35px #087bff33;
+}
+
+/* TABLE HEADING */
+
+thead {
+    background: linear-gradient(110deg, #073b80, #087bdb, #f36b21);
+}
+
+th {
+    padding: 23px 18px;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: left;
+
+    color: white;
+    text-shadow: 0 2px 8px #0008;
+
+    border-bottom: 3px solid #ff9b35;
+}
+
+/* PLAYER DATA */
+
+td {
+    padding: 19px 18px;
+
+    font-size: 15px;
+    font-weight: 600;
+    color: #dceaff;
+
+    border-bottom: 1px solid #243b5b;
+}
+
+/* ALTERNATE ROWS */
+
+tbody tr:nth-child(even) {
+    background: rgba(30, 83, 145, 0.15);
+}
+
+tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* PLAYER HOVER */
+
+tbody tr {
+    transition: all 0.3s ease;
+}
+
+tbody tr:hover {
+    background: linear-gradient(
+        90deg,
+        rgba(0, 110, 255, 0.25),
+        rgba(255, 119, 25, 0.2)
+    );
+
+    transform: scale(1.012);
+    box-shadow: inset 5px 0 #ff842d;
+}
+
+tbody tr:hover td {
+    color: white;
+}
+
+/* SCORE COLUMN */
+
+tbody td:nth-child(2) {
+    color: #ffad42;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 17px;
+
+    text-shadow: 0 0 12px #ff8b3155;
+}
+
+/* PLAYER ROLE */
+
+tbody td:nth-child(3) {
+    color: #7fc5ff;
+    font-weight: 700;
+}
+
+/* LAST ROW */
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    table {
+        width: 100%;
+    }
+
+    th, td {
+        padding: 14px 9px;
+        font-size: 12px;
+    }
+
+    th {
+        letter-spacing: 0.5px;
+    }
+
+    tbody td:nth-child(2) {
+        font-size: 13px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th>Player Name</th>
+                <th>Score</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Virat Kohli</th>
+                <td>98</th>
+                <td>Batsman</td>
+            </tr>
+            <tr>
+                <td>Jasprit Bumrah</th>
+                <td>34</th>
+                <td>Bowler</td>
+            </tr>
+            <tr>
+                <td>Rohit Sharma</th>
+                <td>99</th>
+                <td>Batsman</td>
+            </tr>
+            <tr>
+                <td>Shubman Gill</th>
+                <td>81</th>
+                <td>Batsman</td>
+            </tr>
+            <tr>
+                <td>Ravindra Jadeja</th>
+                <td>54</th>
+                <td>All Rounder</td>
+            </tr>
+            <tr>
+                <td>KL Rahul</th>
+                <td>85</th>
+                <td>Keeper</td>
+            </tr>
+            <tr>
+                <td>Rishabh Pant</th>
+                <td>72</th>
+                <td>Batsman</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

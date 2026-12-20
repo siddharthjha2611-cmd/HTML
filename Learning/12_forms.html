@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form </title>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+
+    background:
+        radial-gradient(circle at top left, #391568, transparent 40%),
+        radial-gradient(circle at bottom right, #17265e, transparent 40%),
+        #090914;
+}
+
+/* FORM CARD */
+
+.form-card {
+    width: 90%;
+    max-width: 420px;
+    padding: 40px;
+
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(180, 120, 255, 0.3);
+    border-radius: 22px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+    transition: 0.3s ease;
+}
+
+.form-card:hover {
+    border-color: #a855f7;
+    box-shadow: 0 20px 60px rgba(139, 92, 246, 0.2);
+}
+
+/* HEADING */
+
+h2 {
+    color: white;
+    font-size: 27px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    color: #aaa0c5;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+/* LABEL */
+
+label {
+    display: block;
+    color: #e5d5ff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    margin-top:14px;
+}
+
+/* SELECT DROPDOWN */
+
+select {
+    width: 100%;
+    padding: 15px;
+
+    background-color: #171326;
+    color: white;
+
+    border: 1px solid #49336d;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+/* FOCUS EFFECT */
+
+select:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.35);
+}
+
+/* OPTIONS */
+
+select option {
+    background-color: #171326;
+    color: white;
+    padding: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .form-card {
+        padding: 28px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <!-- action tag is used ki kaha submit hoga sara data iss form ka -->
+    <form action = "/submit.php">
+        <div>
+            <!-- for aur id ek dusre ko connect krne k liye hote h mtlb iss label ka yeh input -->
+            <!-- input tag hum manual input genereate k liye krte hai -->
+            <label for ="name"> Name</label>
+            <input id = "name" type = "name" placeholder = "Enter Name" required>
+        </div>
+        <div>
+            <label for = "phone"> Phone</label>
+            <input id = "phone" type = "tel" placeholder = "Enter Phone" required>
+        </div>
+        <div>
+            <label for = "email"> Email</label>
+            <input id = "email" type = "email" placeholder = "Enter Email" required>
+        </div>
+        <div>
+            <label for = "password">Password</label>
+            <input id = "password" type = "password" placeholder = "Enter Password" required>
+        </div>
+        <div>
+            <label for = "date">DOB</label>
+            <input id = "date" type = "date" placeholder = "Enter DOB" required>
+        </div>
+        <div>
+            <!-- ab options choose kro  -->
+            <label for = "gender">Gender</label>
+            <select id = "gender" type = "gender">
+                <option value = ""disabled selected>Select Gender</option>
+                <option value = "Male">Male</option>
+                <option value = "Female">Female</option>
+                <option value = "Custom">Custom</option>
+            </select>
+        </div>
+    </form>
+</body>
+</html>

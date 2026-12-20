@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table</title>
+    <style>
+        
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+
+    font-family: 'Rajdhani', sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(circle at 15% 20%, #192b65 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #700c20 0%, transparent 40%),
+        #05050c;
+}
+
+/* COMIC BOOK DOTS */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background-image: radial-gradient(
+        rgba(255,255,255,0.15) 1px,
+        transparent 1px
+    );
+
+    background-size: 7px 7px;
+    opacity: 0.18;
+}
+
+/* MOVING LIGHTNING */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: -100%;
+    pointer-events: none;
+
+    background: linear-gradient(
+        115deg,
+        transparent 45%,
+        rgba(0, 130, 255, 0.12) 49%,
+        rgba(255, 0, 55, 0.15) 51%,
+        transparent 55%
+    );
+
+    animation: lightning 6s linear infinite;
+}
+
+@keyframes lightning {
+    from { transform: translateX(-20%) rotate(0deg); }
+    to { transform: translateX(20%) rotate(0deg); }
+}
+
+/* MAIN PANEL */
+
+.table-container {
+    width: 90%;
+    max-width: 700px;
+    padding: 12px;
+
+    position: relative;
+    isolation: isolate;
+
+    background: linear-gradient(145deg, #101629, #080810);
+
+    border: 2px solid #e62436;
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 15px #ff173c99,
+        8px 8px 0 #075bce,
+        0 0 60px #e6243644;
+
+    animation: panelGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes panelGlow {
+    from {
+        box-shadow: 0 0 15px #ff173c66, 8px 8px 0 #075bce;
+    }
+    to {
+        box-shadow: 0 0 35px #00ffaaaa, 8px 8px 0 #e2e2e2,
+                    0 0 75px #075bce55;
+    }
+}
+
+/* TOP TITLE */
+
+.table-container::before {
+    content: "SPIDER-VERSE // CLASSIFIED DATABASE";
+
+    display: block;
+    padding: 18px 8px;
+
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(11px, 2.5vw, 16px);
+    font-weight: 900;
+    letter-spacing: 3px;
+
+    color: #fff;
+    background: linear-gradient(90deg, #b90e2b, #e62436, #075bce);
+
+    text-shadow: 2px 2px #00fa1d;
+    border-bottom: 3px solid white;
+}
+
+/* TABLE */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+}
+
+/* HEADER */
+
+thead {
+    background: linear-gradient(100deg, #9e1026, #e62436, #1455a5);
+}
+
+th {
+    padding: 20px;
+    text-align: left;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: white;
+    text-shadow: 0 0 12px #ffffff88;
+
+    border-bottom: 2px solid #00aaff;
+}
+
+/* DATA CELLS */
+
+td {
+    padding: 19px 20px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #dce8ff;
+    border-bottom: 1px solid #27365a;
+}
+
+/* ALTERNATING ROWS */
+
+tbody tr:nth-child(odd) {
+    background: rgba(230, 36, 54, 0.07);
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(0, 105, 255, 0.08);
+}
+
+/* SPIDER SENSE HOVER */
+
+tbody tr {
+    transition: 0.3s ease;
+    position: relative;
+}
+
+tbody tr:hover {
+    background: linear-gradient(
+        90deg,
+        rgba(230,36,54,0.3),
+        rgba(0,120,255,0.3)
+    );
+
+    transform: scale(1.015);
+    box-shadow:
+        inset 5px 0 #e62436,
+        inset -5px 0 #078cff,
+        0 0 20px #e6243655;
+}
+
+tbody tr:hover td {
+    color: white;
+    text-shadow: 0 0 12px #4ab8ff;
+}
+
+/* FOOTER */
+
+tfoot {
+    background: linear-gradient(90deg, #510b1a, #09285a);
+}
+
+tfoot td {
+    color: #ff566c;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    text-shadow: 0 0 12px #ff173c;
+    border-bottom: none;
+}
+
+/* COMIC CORNER DETAILS */
+
+.table-container {
+    clip-path: polygon(
+        0 0, 97% 0, 100% 3%,
+        100% 100%, 3% 100%, 0 97%
+    );
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    th, td {
+        padding: 13px 10px;
+        font-size: 13px;
+    }
+
+    .table-container::before {
+        letter-spacing: 1px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <table>
+        <!-- head of the table -->
+        <thead>
+            <!-- this tag generates the head row of the table -->
+            <tr>
+                <!-- this tag create a head attribute -->
+                <th>Name</th>
+                <th>Marks</th>
+                <th>College</th>
+                <th>City</th>
+            </tr>
+        </thead>
+        <!-- body of the table -->
+        <tbody>
+            <tr>
+                <td>Siddharth</td>
+                <td>99</td>
+                <td>IIIT Bhopal</td>
+                <td>Jabalpur</td>
+            </tr>
+            <tr>
+                <td>Tanay</td>
+                <td>91</td>
+                <td>SPA Delhi </td>
+                <td>Bhopal</td>
+            </tr>
+            <tr>
+                <td>Palash</td>
+                <td>85</td>
+                <td>SRIT Indore</td>
+                <td>Satna</td>
+            </tr>
+            <tr>
+                <!-- colspan bs ye decide krega ki element kitna column gherega by default 1 rehta h lekin isse ham define kr kste h -->
+                <td colspan = "2">That's All!</td>
+                <td colspan = "1 ">My friend</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
